@@ -1,0 +1,9 @@
+# Supabase: SOLO la URL y la clave publishable/anon.
+# La app de empleados NUNCA usa la service_role key: el aislamiento entre empleados lo hace RLS.
+SUPABASE_URL="https://tu-proyecto.supabase.co"
+SUPABASE_PUBLISHABLE_KEY="sb_publishable_xxx"
+
+# Cloudflare Turnstile (widget del login)
+# La site key es pública (se envía al navegador); la secret key solo vive en el servidor.
+PUBLIC_TURNSTILE_SITE_KEY="0x4AAAAAAA..."
+TURNSTILE_SECRET_KEY="0x4AAAAAAA..."

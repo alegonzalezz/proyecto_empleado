@@ -1,0 +1,8 @@
+package-lock.json
+.svelte-kit/
+.wrangler/
+build/
+dist/
+node_modules/
+ROADMAP.md
+.agents/

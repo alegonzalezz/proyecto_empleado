@@ -1,0 +1,32 @@
+{
+	"name": "App de Empleados · Sol Soft González",
+	"short_name": "Empleados",
+	"description": "Consultá tu próxima visita, tus herramientas asignadas y tu cuenta.",
+	"lang": "es-AR",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait",
+	"theme_color": "#f6f9fc",
+	"background_color": "#f6f9fc",
+	"icons": [
+		{
+			"src": "/icons/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icons/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "/icons/icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		}
+	]
+}

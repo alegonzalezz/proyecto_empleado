@@ -121,12 +121,12 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 ---
 
 ## Fase 0 – Proyecto base y repo
-- [ ] Scaffold SvelteKit (TypeScript) + `adapter-cloudflare` copiando la config del portal (`vite.config.ts`, `eslint`, `prettier`, `tsconfig`, alias `#lib`, `package.json` scripts)
-- [ ] `wrangler.toml`: `name = "proyecto-empleado"`, `nodejs_compat`, `workers_dev = false`, custom domain `empleados.solsoftgonzalez.com.ar`
-- [ ] `.gitignore` (con `.dev.vars`) y `.dev.vars.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`)
-- [ ] Portar `csp.ts`, `security.ts` y `turnstile.ts`; CSP con nonce y `challenges.cloudflare.com`
-- [ ] Layout mobile-first (viewport, `theme-color`, safe-area, barra inferior) y `manifest.webmanifest` + íconos
-- [ ] Primer commit y push a `main` de `alegonzalezz/proyecto_empleado` (`Fase 0: ...`)
+- [x] Scaffold SvelteKit (TypeScript) + `adapter-cloudflare` copiando la config del portal (`vite.config.ts`, `eslint`, `prettier`, `tsconfig`, alias `#lib`, `package.json` scripts)
+- [x] `wrangler.toml`: `name = "proyecto-empleado"`, `nodejs_compat`, `workers_dev = false`, custom domain `empleados.solsoftgonzalez.com.ar`
+- [x] `.gitignore` (con `.dev.vars`) y `.dev.vars.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`)
+- [x] Portar `csp.ts`, `security.ts` y `turnstile.ts`; CSP con nonce y `challenges.cloudflare.com`
+- [x] Layout mobile-first (viewport, `theme-color`, safe-area, barra inferior) y `manifest.webmanifest` + íconos
+- [x] Primer commit y push a `main` de `alegonzalezz/proyecto_empleado` (`Fase 0: ...`)
 
 **Listo cuando:** `npm run dev` levanta en el celular (o emulador) y `npm run check && npm run lint && npm test` pasan.
 

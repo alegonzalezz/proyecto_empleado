@@ -1,0 +1,17 @@
+# Dependencias y build
+node_modules/
+.svelte-kit/
+.wrangler/
+build/
+dist/
+
+# Variables locales y secretos
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Sistema y logs
+.DS_Store
+*.log
+npm-debug.log*
