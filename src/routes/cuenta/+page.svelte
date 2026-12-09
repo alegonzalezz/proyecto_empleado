@@ -1,3 +1,10 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+</script>
+
 <svelte:head>
 	<title>Cuenta · App de Empleados</title>
 </svelte:head>
@@ -6,14 +13,29 @@
 	<header class="page-header">
 		<span class="eyebrow">Perfil</span>
 		<h1>Cuenta</h1>
-		<p>Datos básicos, cambio de contraseña y cierre de sesión.</p>
+		<p>Datos de acceso, cambio de contraseña y cierre de sesión.</p>
 	</header>
 
 	<div class="card">
-		<h2 class="card-title">Acceso en preparación</h2>
-		<p>
-			El inicio de sesión, el cambio de contraseña y los datos de tu perfil se habilitan en la
-			próxima fase.
-		</p>
+		<h2 class="card-title">Tu sesión</h2>
+		<dl class="detail-list">
+			<div class="detail-item">
+				<dt>Email</dt>
+				<dd>{data.email}</dd>
+			</div>
+		</dl>
+	</div>
+
+	<div class="card">
+		<h2 class="card-title">Seguridad y acceso</h2>
+		<div class="stack-actions">
+			<a href={resolve('/cambiar-contrasena')} class="btn btn-primary btn-full">
+				Cambiar contraseña
+			</a>
+
+			<form method="POST" action={resolve('/logout')}>
+				<button type="submit" class="btn btn-danger-outline btn-full">Cerrar sesión</button>
+			</form>
+		</div>
 	</div>
 </section>

@@ -1,3 +1,5 @@
+import type { SupabaseEmpleadoClient } from '#lib/server/supabase.ts';
+
 // Ver https://svelte.dev/docs/kit/types#app.d.ts
 declare global {
 	namespace Cloudflare {
@@ -11,7 +13,15 @@ declare global {
 
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+		interface Locals {
+			supabase: SupabaseEmpleadoClient;
+			user: {
+				id: string;
+				email: string;
+				mustChangePassword: boolean;
+			} | null;
+			empleadoId: string | null;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		interface Platform {

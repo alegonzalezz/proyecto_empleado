@@ -140,32 +140,32 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 **Listo cuando:** migración aplicada, advisors sin hallazgos nuevos y las verificaciones SQL pasan.
 
 ## Fase 2 – Gestión de accesos en el backoffice (`../proyecto_backoffice`)
-- [ ] En el detalle del empleado: sección "Acceso a la app" → crear (email + contraseña inicial vía Admin API, `must_change_password = true`), desactivar (`deleted_at` + ban), reactivar y resetear contraseña. Nuevo `repositories/empleado-usuarios.ts` calcado de `portal-usuarios.ts`
-- [ ] Impedir crear acceso para empleados inactivos/borrados; 1 acceso por empleado
-- [ ] Al dar de baja o inactivar un empleado, desactivar también su acceso
-- [ ] Zod, errores en español y tests de validación
-- [ ] Verificar que **Allow new users to sign up** siga desactivado en Supabase Auth
+- [x] En el detalle del empleado: sección "Acceso a la app" → crear (email + contraseña inicial vía Admin API, `must_change_password = true`), desactivar (`deleted_at` + ban), reactivar y resetear contraseña. Nuevo `repositories/empleado-usuarios.ts` calcado de `portal-usuarios.ts`
+- [x] Impedir crear acceso para empleados inactivos/borrados; 1 acceso por empleado
+- [x] Al dar de baja o inactivar un empleado, desactivar también su acceso
+- [x] Zod, errores en español y tests de validación
+- [ ] Verificar que **Allow new users to sign up** siga desactivado en Supabase Auth (chequeo manual en Dashboard)
 
 **Listo cuando:** se crea, desactiva, reactiva y resetea el acceso de un empleado desde el backoffice.
 
 ## Fase 3 – Autenticación de la app
-- [ ] Widget de Turnstile (nuevo, hostnames `empleados.solsoftgonzalez.com.ar` y `localhost`) y claves en `.dev.vars`
-- [ ] `supabase.ts` con `@supabase/ssr` y `hooks.server.ts` (`getUser()`, resolver empleado vía `mi_empleado_id()`/RLS, cerrar sesión si no está vinculado o está de baja)
-- [ ] `/login` (form action + Turnstile, errores genéricos), `/logout`, `/cambiar-contrasena` y `auth-guard.ts` (copiar del portal, con tests)
+- [ ] Widget de Turnstile (nuevo, hostnames `empleados.solsoftgonzalez.com.ar` y `localhost`) y claves en `.dev.vars` (claves de prueba en `.dev.vars` local; crear widget real en Cloudflare antes de Fase 7)
+- [x] `supabase.ts` con `@supabase/ssr` y `hooks.server.ts` (`getUser()`, resolver empleado vía `mi_empleado_id()`/RLS, cerrar sesión si no está vinculado o está de baja)
+- [x] `/login` (form action + Turnstile, errores genéricos), `/logout`, `/cambiar-contrasena` y `auth-guard.ts` (copiar del portal, con tests)
 
 **Listo cuando:** un empleado creado en el backoffice entra, cambia su contraseña y sale; sin sesión va a `/login`; un empleado desactivado no entra.
 
 ## Fase 4 – Próxima visita y herramientas asignadas
-- [ ] Inicio: tarjeta de próxima visita (cliente, dirección, teléfono, horario), compañeros, badge y motivo si está suspendida, lista de siguientes visitas
-- [ ] "Mis herramientas" con `empleado_mis_herramientas()`
-- [ ] Estados vacíos ("No tenés visitas programadas"), helpers de fecha/hora en `America/Argentina/Buenos_Aires` con tests
+- [x] Inicio: tarjeta de próxima visita (cliente, dirección, teléfono, horario), compañeros, badge y motivo si está suspendida, lista de siguientes visitas
+- [x] "Mis herramientas" con `empleado_mis_herramientas()`
+- [x] Estados vacíos ("No tenés visitas programadas"), helpers de fecha/hora en `America/Argentina/Buenos_Aires` con tests
 
 **Listo cuando:** con los datos de seed cada empleado ve su próxima visita (incluida la suspendida) y sus herramientas, y nada ajeno.
 
 ## Fase 5 – Comentarios y pedidos de herramientas
-- [ ] Comentarios de la visita (form action, Zod ≤ 500, historial propio)
-- [ ] Pedido de herramientas para la próxima visita (catálogo + detalle libre), listado con estado y cancelar pendientes
-- [ ] Errores de trigger/RLS traducidos a mensajes en español
+- [x] Comentarios de la visita (form action, Zod ≤ 500, historial propio)
+- [x] Pedido de herramientas para la próxima visita (catálogo + detalle libre), listado con estado y cancelar pendientes
+- [x] Errores de trigger/RLS traducidos a mensajes en español
 
 **Listo cuando:** el flujo ver visita → comentar → pedir herramienta → cancelar pedido funciona en local y en el celular.
 

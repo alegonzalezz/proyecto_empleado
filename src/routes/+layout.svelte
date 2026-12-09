@@ -3,14 +3,22 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
+	import type { LayoutData } from './$types';
 
-	let { children }: { children: Snippet } = $props();
+	let { children, data }: { children: Snippet; data: LayoutData } = $props();
 
 	const navItems = [
 		{ href: '/', label: 'Inicio', exact: true, icon: 'home' },
 		{ href: '/herramientas', label: 'Mis herramientas', exact: false, icon: 'tools' },
 		{ href: '/cuenta', label: 'Cuenta', exact: false, icon: 'account' }
 	] as const;
+
+	const showBottomNav = $derived(
+		data.authenticated &&
+			!data.user?.mustChangePassword &&
+			page.url.pathname !== '/login' &&
+			page.url.pathname !== '/cambiar-contrasena'
+	);
 
 	function isActive(href: string, exact: boolean): boolean {
 		if (exact) return page.url.pathname === href;
@@ -30,76 +38,89 @@
 					<span class="app-brand-sub">Sol Soft González</span>
 				</span>
 			</a>
+
+			{#if data.authenticated && data.user?.mustChangePassword}
+				<form method="POST" action={resolve('/logout')}>
+					<button type="submit" class="btn btn-secondary btn-header">Salir</button>
+				</form>
+			{/if}
 		</div>
 	</header>
 
-	<main id="main-content" class="app-main" tabindex="-1">
+	<main id="main-content" class="app-main" class:app-main--no-nav={!showBottomNav} tabindex="-1">
+		{#if data.authenticated && data.claveActualizada}
+			<div class="alert-success alert-banner" role="status" aria-live="polite">
+				Tu contraseña se actualizó correctamente.
+			</div>
+		{/if}
 		{@render children()}
 	</main>
 
-	<nav class="bottom-nav" aria-label="Navegación principal">
-		<ul class="bottom-nav-list">
-			{#each navItems as item (item.href)}
-				{@const active = isActive(item.href, item.exact)}
-				<li class="bottom-nav-item">
-					<a
-						href={resolve(item.href)}
-						class="bottom-nav-link"
-						aria-current={active ? 'page' : undefined}
-					>
-						<span class="bottom-nav-icon" aria-hidden="true">
-							{#if item.icon === 'home'}
-								<svg
-									viewBox="0 0 24 24"
-									width="22"
-									height="22"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.9"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M3 10.5 12 3l9 7.5" />
-									<path d="M5.5 9.5V20h13V9.5" />
-									<path d="M9.5 20v-6h5v6" />
-								</svg>
-							{:else if item.icon === 'tools'}
-								<svg
-									viewBox="0 0 24 24"
-									width="22"
-									height="22"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.9"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path
-										d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"
-									/>
-								</svg>
-							{:else}
-								<svg
-									viewBox="0 0 24 24"
-									width="22"
-									height="22"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.9"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<circle cx="12" cy="8" r="4" />
-									<path d="M4 20a8 8 0 0 1 16 0" />
-								</svg>
-							{/if}
-						</span>
-						<span class="bottom-nav-label">{item.label}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</nav>
+	{#if showBottomNav}
+		<nav class="bottom-nav" aria-label="Navegación principal">
+			<ul class="bottom-nav-list">
+				{#each navItems as item (item.href)}
+					{@const active = isActive(item.href, item.exact)}
+					<li class="bottom-nav-item">
+						<a
+							href={resolve(item.href)}
+							class="bottom-nav-link"
+							aria-current={active ? 'page' : undefined}
+						>
+							<span class="bottom-nav-icon" aria-hidden="true">
+								{#if item.icon === 'home'}
+									<svg
+										viewBox="0 0 24 24"
+										width="22"
+										height="22"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.9"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="M3 10.5 12 3l9 7.5" />
+										<path d="M5.5 9.5V20h13V9.5" />
+										<path d="M9.5 20v-6h5v6" />
+									</svg>
+								{:else if item.icon === 'tools'}
+									<svg
+										viewBox="0 0 24 24"
+										width="22"
+										height="22"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.9"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path
+											d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"
+										/>
+									</svg>
+								{:else}
+									<svg
+										viewBox="0 0 24 24"
+										width="22"
+										height="22"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.9"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<circle cx="12" cy="8" r="4" />
+										<path d="M4 20a8 8 0 0 1 16 0" />
+									</svg>
+								{/if}
+							</span>
+							<span class="bottom-nav-label">{item.label}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+	{/if}
 </div>
 
 <style>
@@ -125,10 +146,16 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 0.75rem;
 		min-height: var(--header-height);
 		max-width: var(--content-max-width);
 		margin: 0 auto;
 		padding: 0.4rem 1rem;
+	}
+
+	.btn-header {
+		padding: 0.45rem 0.95rem;
+		font-size: 0.875rem;
 	}
 
 	.app-brand {
@@ -176,6 +203,10 @@
 		margin: 0 auto;
 		padding: 1.25rem max(1rem, var(--safe-right))
 			calc(var(--bottom-nav-height) + var(--safe-bottom) + 1.5rem) max(1rem, var(--safe-left));
+	}
+
+	.app-main--no-nav {
+		padding-bottom: calc(var(--safe-bottom) + 1.5rem);
 	}
 
 	.app-main:focus {
