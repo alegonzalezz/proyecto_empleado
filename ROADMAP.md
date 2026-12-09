@@ -131,11 +131,11 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 **Listo cuando:** `npm run dev` levanta en el celular (o emulador) y `npm run check && npm run lint && npm test` pasan.
 
 ## Fase 1 – Esquema, funciones y RLS (en `../proyecto_backoffice`)
-- [ ] Redactar la migración de la sección "Esquema nuevo"
-- [ ] Seed `seed_app_empleados.sql`: 2 empleados con usuario de prueba, citas futuras (una suspendida), asignaciones activas y un pedido de ejemplo
-- [ ] Revisar y aplicar con el MCP de Supabase (`apply_migration`); correr `get_advisors` (security)
-- [ ] Actualizar `database.types.ts` del backoffice y de este proyecto; documentar en README/ROADMAP del backoffice
-- [ ] Verificación manual con SQL (rol `authenticated` simulado): cada empleado ve solo lo suyo; `empleados` no legible; baja de empleado corta el acceso
+- [x] Redactar la migración de la sección "Esquema nuevo"
+- [x] Seed `seed_app_empleados.sql`: 2 empleados con usuario de prueba, citas futuras (una suspendida), asignaciones activas y un pedido de ejemplo
+- [x] Revisar y aplicar con el MCP de Supabase (`apply_migration`); correr `get_advisors` (security)
+- [x] Actualizar `database.types.ts` del backoffice y de este proyecto; documentar en README/ROADMAP del backoffice
+- [x] Verificación manual con SQL (rol `authenticated` simulado): cada empleado ve solo lo suyo; `empleados` no legible; baja de empleado corta el acceso
 
 **Listo cuando:** migración aplicada, advisors sin hallazgos nuevos y las verificaciones SQL pasan.
 
