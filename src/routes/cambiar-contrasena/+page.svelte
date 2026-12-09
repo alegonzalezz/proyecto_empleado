@@ -37,9 +37,15 @@
 					class="input"
 					required
 					autocomplete="current-password"
+					aria-invalid={form?.fieldErrors?.current_password?.[0] ? 'true' : undefined}
+					aria-describedby={form?.fieldErrors?.current_password?.[0]
+						? 'current_password-error'
+						: undefined}
 				/>
 				{#if form?.fieldErrors?.current_password?.[0]}
-					<p class="field-error">{form.fieldErrors.current_password[0]}</p>
+					<p id="current_password-error" class="field-error">
+						{form.fieldErrors.current_password[0]}
+					</p>
 				{/if}
 			</div>
 
@@ -54,10 +60,16 @@
 					minlength="8"
 					maxlength="72"
 					autocomplete="new-password"
+					aria-invalid={form?.fieldErrors?.new_password?.[0] ? 'true' : undefined}
+					aria-describedby={form?.fieldErrors?.new_password?.[0]
+						? 'new_password-hint new_password-error'
+						: 'new_password-hint'}
 				/>
-				<span class="field-hint">Mínimo 8 caracteres, con al menos una letra y un número.</span>
+				<span id="new_password-hint" class="field-hint">
+					Mínimo 8 caracteres, con al menos una letra y un número.
+				</span>
 				{#if form?.fieldErrors?.new_password?.[0]}
-					<p class="field-error">{form.fieldErrors.new_password[0]}</p>
+					<p id="new_password-error" class="field-error">{form.fieldErrors.new_password[0]}</p>
 				{/if}
 			</div>
 
@@ -72,9 +84,15 @@
 					minlength="8"
 					maxlength="72"
 					autocomplete="new-password"
+					aria-invalid={form?.fieldErrors?.confirm_password?.[0] ? 'true' : undefined}
+					aria-describedby={form?.fieldErrors?.confirm_password?.[0]
+						? 'confirm_password-error'
+						: undefined}
 				/>
 				{#if form?.fieldErrors?.confirm_password?.[0]}
-					<p class="field-error">{form.fieldErrors.confirm_password[0]}</p>
+					<p id="confirm_password-error" class="field-error">
+						{form.fieldErrors.confirm_password[0]}
+					</p>
 				{/if}
 			</div>
 

@@ -170,16 +170,16 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 **Listo cuando:** el flujo ver visita → comentar → pedir herramienta → cancelar pedido funciona en local y en el celular.
 
 ## Fase 6 – Ver comentarios y pedidos en el backoffice (`../proyecto_backoffice`)
-- [ ] En el detalle de la cita: comentarios de los empleados y pedidos de herramientas
-- [ ] Bandeja de pedidos pendientes (filtros por estado/empleado), aprobar (opcionalmente creando la asignación) o rechazar con comentario
-- [ ] El empleado ve el estado y el comentario de respuesta en la app
+- [x] En el detalle de la cita: comentarios de los empleados y pedidos de herramientas
+- [x] Bandeja de pedidos pendientes (filtros por estado/empleado), aprobar (opcionalmente creando la asignación) o rechazar con comentario
+- [x] El empleado ve el estado y el comentario de respuesta en la app
 
 **Listo cuando:** un pedido hecho en la app se aprueba o rechaza desde el backoffice y el empleado ve el resultado.
 
 ## Fase 7 – Revisión final y despliegue
-- [ ] Revisión de bundle/CPU contra los límites de Free; revisión de accesibilidad y tamaños táctiles
+- [x] Revisión de bundle/CPU contra los límites de Free; revisión de accesibilidad y tamaños táctiles (bundle 321.89 KiB gzip / 10.5% del límite de 3 MB)
 - [ ] Secrets (`wrangler secret put` ×4), dominio `empleados.solsoftgonzalez.com.ar` y `npm run check && npm run lint && npm test && npm run deploy`
-- [ ] README (puesta en marcha, variables, despliegue, reactivación de Supabase, cómo instalar la PWA)
+- [x] README (puesta en marcha, variables, despliegue, reactivación de Supabase, cómo instalar la PWA)
 - [ ] Prueba con un empleado real de prueba en un celular
 
 **Listo cuando:** la app está en producción y el flujo completo funciona desde un celular.

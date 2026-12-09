@@ -24,7 +24,7 @@
 	/* Text */
 	--color-text: #0d253d;
 	--color-text-secondary: #273951;
-	--color-text-muted: #64748d;
+	--color-text-muted: #52637c;
 
 	/* Semantic */
 	--color-danger: #d92652;
@@ -431,7 +431,7 @@ textarea {
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
-	outline: none;
+	outline: 2px solid transparent;
 	border-color: var(--color-primary);
 	box-shadow: var(--focus-ring);
 }
@@ -1058,7 +1058,8 @@ textarea {
 }
 
 .pedido-item--canceled {
-	opacity: 0.8;
+	border-style: dashed;
+	border-color: var(--color-border-strong);
 }
 
 .pedido-item-header {

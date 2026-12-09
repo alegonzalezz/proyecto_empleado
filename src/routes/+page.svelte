@@ -66,9 +66,6 @@
 		if (flashOk === 'pedido_cancelado') {
 			return 'Pedido cancelado correctamente.';
 		}
-		if (flashOk === 'clave_actualizada') {
-			return 'Contraseña actualizada correctamente.';
-		}
 		return null;
 	}
 
@@ -141,12 +138,32 @@
 {#snippet pedidoHerramientaForm(citaId: string, idPrefix: string)}
 	{@const pedidoForm = getPedidoForm(citaId)}
 	{@const selectedToolId = pedidoForm?.values?.herramienta_id ?? ''}
+	{@const toolError = pedidoForm?.fieldErrors?.herramienta_id?.[0] ?? null}
+	{@const detalleError = pedidoForm?.fieldErrors?.detalle?.[0] ?? null}
+	{@const formError = pedidoForm?.fieldErrors?._form?.[0] ?? null}
+	{@const detalleDescribedBy = [
+		`${idPrefix}-detalle-hint`,
+		detalleError ? `${idPrefix}-detalle-error` : null,
+		formError ? `${idPrefix}-form-error` : null
+	]
+		.filter(Boolean)
+		.join(' ')}
 	<form method="POST" action="?/pedirHerramienta" class="inline-form pedido-form">
 		<input type="hidden" name="cita_id" value={citaId} />
 
 		<div class="field">
 			<label for={`${idPrefix}-herramienta`}>Herramienta del catálogo (opcional)</label>
-			<select id={`${idPrefix}-herramienta`} name="herramienta_id" class="select">
+			<select
+				id={`${idPrefix}-herramienta`}
+				name="herramienta_id"
+				class="select"
+				aria-invalid={toolError || formError ? 'true' : undefined}
+				aria-describedby={toolError
+					? `${idPrefix}-herramienta-error`
+					: formError
+						? `${idPrefix}-form-error`
+						: undefined}
+			>
 				<option value="" selected={!selectedToolId}>— Seleccionar del catálogo (opcional) —</option>
 				{#each data.catalogoHerramientas as item (item.herramienta_id)}
 					<option value={item.herramienta_id} selected={selectedToolId === item.herramienta_id}>
@@ -154,8 +171,8 @@
 					</option>
 				{/each}
 			</select>
-			{#if pedidoForm?.fieldErrors?.herramienta_id?.[0]}
-				<p class="field-error">{pedidoForm.fieldErrors.herramienta_id[0]}</p>
+			{#if toolError}
+				<p id={`${idPrefix}-herramienta-error`} class="field-error">{toolError}</p>
 			{/if}
 		</div>
 
@@ -167,17 +184,19 @@
 				class="textarea textarea--compact"
 				rows="2"
 				maxlength="200"
+				aria-invalid={detalleError || formError ? 'true' : undefined}
+				aria-describedby={detalleDescribedBy}
 				placeholder="Ej.: Escalera de 6 metros, alargue, mechas de 8 mm..."
 				>{pedidoForm?.values?.detalle ?? ''}</textarea
 			>
-			<span class="field-hint">
+			<span id={`${idPrefix}-detalle-hint`} class="field-hint">
 				Elegí del catálogo, escribí un detalle (máx. 200 caracteres) o completá ambos.
 			</span>
-			{#if pedidoForm?.fieldErrors?.detalle?.[0]}
-				<p class="field-error">{pedidoForm.fieldErrors.detalle[0]}</p>
+			{#if detalleError}
+				<p id={`${idPrefix}-detalle-error`} class="field-error">{detalleError}</p>
 			{/if}
-			{#if pedidoForm?.fieldErrors?._form?.[0]}
-				<p class="field-error">{pedidoForm.fieldErrors._form[0]}</p>
+			{#if formError}
+				<p id={`${idPrefix}-form-error`} class="field-error">{formError}</p>
 			{/if}
 		</div>
 
@@ -384,6 +403,7 @@
 				</div>
 
 				{#if canComentarProxima}
+					{@const comentarioError = comentarioFormProxima?.fieldErrors?.comentario?.[0] ?? null}
 					<form method="POST" action="?/comentar" class="inline-form">
 						<input type="hidden" name="cita_id" value={visita.cita_id} />
 						<div class="field">
@@ -395,14 +415,18 @@
 								rows="3"
 								maxlength="500"
 								required
+								aria-invalid={comentarioError ? 'true' : undefined}
+								aria-describedby={comentarioError
+									? 'comentario-proxima-hint comentario-proxima-error'
+									: 'comentario-proxima-hint'}
 								placeholder="Contá qué tareas se realizaron o cualquier novedad de la visita..."
 								>{comentarioFormProxima?.values?.comentario ?? ''}</textarea
 							>
-							<span class="field-hint">
+							<span id="comentario-proxima-hint" class="field-hint">
 								Máximo 500 caracteres. Los comentarios quedan visibles para el equipo.
 							</span>
-							{#if comentarioFormProxima?.fieldErrors?.comentario?.[0]}
-								<p class="field-error">{comentarioFormProxima.fieldErrors.comentario[0]}</p>
+							{#if comentarioError}
+								<p id="comentario-proxima-error" class="field-error">{comentarioError}</p>
 							{/if}
 						</div>
 						<button type="submit" class="btn btn-primary btn-full">Guardar comentario</button>

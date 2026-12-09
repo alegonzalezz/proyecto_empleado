@@ -22,15 +22,12 @@ import {
 } from '#lib/server/visitas-acciones.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-export type InicioFlashOk = 'comentario' | 'pedido' | 'pedido_cancelado' | 'clave_actualizada';
+export type InicioFlashOk = 'comentario' | 'pedido' | 'pedido_cancelado';
 
 function resolveFlashOk(searchParams: URLSearchParams): InicioFlashOk | null {
 	const ok = searchParams.get('ok');
 	if (ok === 'comentario' || ok === 'pedido' || ok === 'pedido_cancelado') {
 		return ok;
-	}
-	if (searchParams.get('clave_actualizada') === '1') {
-		return 'clave_actualizada';
 	}
 	return null;
 }

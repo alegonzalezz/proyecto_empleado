@@ -19,6 +19,9 @@ export type { EmpleadoCatalogoHerramienta, EstadoPedidoHerramienta, PedidoHerram
 export type AccionVisitaResult =
 	{ ok: true } | { ok: false; error: string; status: DbErrorHttpStatus; code: string | null };
 
+const MAX_COMENTARIOS_POR_CARGA = 100;
+const MAX_PEDIDOS_POR_CARGA = 100;
+
 function deduplicateIds(citaIds: readonly string[]): string[] {
 	return Array.from(new Set(citaIds.filter((id) => id.length > 0)));
 }
@@ -40,7 +43,8 @@ export async function getComentariosPorCitas(
 		.from('cita_comentarios_empleado')
 		.select('id, cita_id, empleado_id, comentario, created_at')
 		.in('cita_id', uniqueIds)
-		.order('created_at', { ascending: false });
+		.order('created_at', { ascending: false })
+		.limit(MAX_COMENTARIOS_POR_CARGA);
 
 	if (error) {
 		throw new Error(translateDbError(error, 'lectura'));
@@ -116,7 +120,8 @@ export async function getPedidosPorCitas(
 			'id, cita_id, empleado_id, herramienta_id, detalle, estado, comentario_respuesta, created_at, updated_at'
 		)
 		.in('cita_id', uniqueIds)
-		.order('created_at', { ascending: false });
+		.order('created_at', { ascending: false })
+		.limit(MAX_PEDIDOS_POR_CARGA);
 
 	if (error) {
 		throw new Error(translateDbError(error, 'lectura'));

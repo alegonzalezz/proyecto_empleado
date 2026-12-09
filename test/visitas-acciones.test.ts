@@ -325,6 +325,10 @@ function createQueryMock(response: { data?: unknown; error?: unknown }, calls: R
 		},
 		order: (...args: unknown[]) => {
 			calls.push({ op: 'order', args });
+			return chain;
+		},
+		limit: (...args: unknown[]) => {
+			calls.push({ op: 'limit', args });
 			return Promise.resolve({ data: response.data ?? null, error: response.error ?? null });
 		},
 		maybeSingle: () => {
@@ -397,6 +401,7 @@ describe('Capa de datos de comentarios y pedidos de herramientas (visitas-accion
 		assert.deepEqual(calls[0], { op: 'from', args: ['cita_comentarios_empleado'] });
 		assert.deepEqual(calls[2], { op: 'in', args: ['cita_id', [UUID_CITA, UUID_CITA_2]] });
 		assert.deepEqual(calls[3], { op: 'order', args: ['created_at', { ascending: false }] });
+		assert.deepEqual(calls[4], { op: 'limit', args: [100] });
 		assert.equal(res[UUID_CITA]?.length, 2);
 		assert.equal(res[UUID_CITA]?.[0]?.id, 'com-2');
 		assert.equal(res[UUID_CITA_2]?.length, 1);
@@ -488,6 +493,7 @@ describe('Capa de datos de comentarios y pedidos de herramientas (visitas-accion
 		assert.deepEqual(calls[0], { op: 'from', args: ['pedidos_herramientas'] });
 		assert.deepEqual(calls[2], { op: 'in', args: ['cita_id', [UUID_CITA]] });
 		assert.deepEqual(calls[3], { op: 'order', args: ['created_at', { ascending: false }] });
+		assert.deepEqual(calls[4], { op: 'limit', args: [100] });
 		assert.deepEqual(res[UUID_CITA], pedidos);
 
 		const failMock = createFakeSupabase({

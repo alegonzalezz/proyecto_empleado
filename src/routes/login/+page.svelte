@@ -62,11 +62,13 @@
 					class="input"
 					required
 					autocomplete="email"
+					aria-invalid={form?.fieldErrors?.email?.[0] ? 'true' : undefined}
+					aria-describedby={form?.fieldErrors?.email?.[0] ? 'email-error' : undefined}
 					value={form?.email ?? ''}
 					placeholder="nombre@empresa.com.ar"
 				/>
 				{#if form?.fieldErrors?.email?.[0]}
-					<p class="field-error">{form.fieldErrors.email[0]}</p>
+					<p id="email-error" class="field-error">{form.fieldErrors.email[0]}</p>
 				{/if}
 			</div>
 
@@ -79,10 +81,12 @@
 					class="input"
 					required
 					autocomplete="current-password"
+					aria-invalid={form?.fieldErrors?.password?.[0] ? 'true' : undefined}
+					aria-describedby={form?.fieldErrors?.password?.[0] ? 'password-error' : undefined}
 					placeholder="Tu contraseña"
 				/>
 				{#if form?.fieldErrors?.password?.[0]}
-					<p class="field-error">{form.fieldErrors.password[0]}</p>
+					<p id="password-error" class="field-error">{form.fieldErrors.password[0]}</p>
 				{/if}
 			</div>
 
