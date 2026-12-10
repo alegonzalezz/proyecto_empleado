@@ -149,7 +149,7 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 **Listo cuando:** se crea, desactiva, reactiva y resetea el acceso de un empleado desde el backoffice.
 
 ## Fase 3 – Autenticación de la app
-- [ ] Widget de Turnstile (nuevo, hostnames `empleados.solsoftgonzalez.com.ar` y `localhost`) y claves en `.dev.vars` (claves de prueba en `.dev.vars` local; crear widget real en Cloudflare antes de Fase 7)
+- [x] Widget de Turnstile (nuevo, hostnames `empleados.solsoftgonzalez.com.ar` y `localhost`) y claves en `.dev.vars`
 - [x] `supabase.ts` con `@supabase/ssr` y `hooks.server.ts` (`getUser()`, resolver empleado vía `mi_empleado_id()`/RLS, cerrar sesión si no está vinculado o está de baja)
 - [x] `/login` (form action + Turnstile, errores genéricos), `/logout`, `/cambiar-contrasena` y `auth-guard.ts` (copiar del portal, con tests)
 
@@ -178,7 +178,7 @@ Migración `supabase/migrations/<fecha>_app_empleados.sql`:
 
 ## Fase 7 – Revisión final y despliegue
 - [x] Revisión de bundle/CPU contra los límites de Free; revisión de accesibilidad y tamaños táctiles (bundle 321.89 KiB gzip / 10.5% del límite de 3 MB)
-- [ ] Secrets (`wrangler secret put` ×4), dominio `empleados.solsoftgonzalez.com.ar` y `npm run check && npm run lint && npm test && npm run deploy`
+- [x] Secrets (`wrangler secret put` ×4), dominio `empleados.solsoftgonzalez.com.ar` y `npm run check && npm run lint && npm test && npm run deploy`
 - [x] README (puesta en marcha, variables, despliegue, reactivación de Supabase, cómo instalar la PWA)
 - [ ] Prueba con un empleado real de prueba en un celular
 
